@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using RecipesMVC_MIST450.Data;
+//using RecipesMVC_MIST450.Services;
+
 namespace RecipesMVC_MIST450;
 
 public class Program
@@ -7,7 +11,17 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(); //makes the MVC framework available to the application
+
+        var connectionString = builder.Configuration.GetConnectionString("DefaultConnection"); 
+
+        builder.Services.AddDbContext<RecipeDbContext>(options => options.UseSqlServer(connectionString)); 
+
+        //weather service registration
+        //builder.Services.AddHttpClient<INOAAWeatherService, NOAAWeatherService>();
+
+        //register the recipe recommendation service
+        //builder.Services.AddScoped<IRecipeRecommendationService, RecipeRecommendationService>();
 
         var app = builder.Build();
 
