@@ -7,8 +7,10 @@ namespace RecipesMVC_MIST450.Models
     {
         [Key]
         public int RecipeId { get; set; }
+        [DisplayName("Recipe Name")]
         public string RecipeName { get; set; }
 
+        [DisplayName("Description")]
         public string RecipeDescription { get; set; }
 
         public string Category { get; set; }

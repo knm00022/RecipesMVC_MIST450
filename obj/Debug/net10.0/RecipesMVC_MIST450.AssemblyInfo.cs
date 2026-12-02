@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RecipesMVC_MIST450")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+abdc0ee014460a2f773ba93d76ebf21d1aab4cfc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e79151440cd27c627b36ac893196b454a1126cd6")]
 [assembly: System.Reflection.AssemblyProductAttribute("RecipesMVC_MIST450")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RecipesMVC_MIST450")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

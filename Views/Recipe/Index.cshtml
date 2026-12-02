@@ -1,0 +1,102 @@
+@model List<Recipe>
+
+@{
+    ViewData["Title"] = "Recipes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Recipes</h1>
+    <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary">Create New Recipe</a>
+</div>
+
+<form asp-action="Index" method="get" class="card p-3 mb-4 shadow-sm">
+
+    <div class="row g-2 align-items-end">
+
+        <div class="col-md-3">
+            <label>Keyword</label>
+            <input type="text" name="searchTerm" value="@ViewData["searchTerm"]" class="form-control" placeholder="Search by keyword..." />
+        </div>
+
+        <div class="col-md-2">
+            <label>Category</label>
+            <input type="text" name="category" value="@ViewData["category"]" class="form-control" placeholder="e.g. Soup" />
+        </div>
+
+        <div class="col-md-2">
+            <label>Cooking Method</label>
+            <select name="cookingMethod" class="form-select">
+                <option value="">Any</option>
+                @foreach (var method in new[] { "Oven", "Stovetop", "Grill", "No-Cook" })
+                {
+                    <option value="@method" selected="@(method == (string?)ViewData["cookingMethod"])">@method</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <label>Max Prep</label>
+            <input type="number" min="0" name="maxPrepTime" value="@ViewData["maxPrepTime"]" class="form-control" placeholder="min" />
+        </div>
+
+        <div class="col-md-2">
+            <label>Added After</label>
+            <input type="date" name="addedAfter" value="@ViewData["AddedAfterSearch"]" class="form-control" />
+        </div>
+
+        <div class="col-md-2">
+            <label>Added Before</label>
+            <input type="date" name="addedBefore" value="@ViewData["AddedBeforeSearch"]" class="form-control" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+
+        <div class="col-md-2">
+            <a asp-controller="Recipe" asp-action="Index" class="btn btn-secondary w-100">Clear</a>
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Recipe Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Cooking Method</th>
+            <th>Prep Time</th>
+            <th>Date Added</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (Recipe r in Model) //loop through each recipe in the model. @ means C# code within the HTML
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId">@r.RecipeName</a>
+                </td>
+                <td>@r.RecipeDescription</td>
+                <td>@r.Category</td>
+                <td>@r.CookingMethod</td>
+                <td>@r.PrepTime min</td>
+                <td>@r.DateAdded.ToShortDateString()</td>
+                <td class="text-nowrap">
+                    <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId">Details</a> |
+                    <a asp-controller="Recipe" asp-action="Edit" asp-route-id="@r.RecipeId">Edit</a> |
+                    <a asp-controller="Recipe" asp-action="Delete" asp-route-id="@r.RecipeId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No recipes match your search.</p>
+}
