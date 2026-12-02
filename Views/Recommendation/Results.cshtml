@@ -1,0 +1,161 @@
+@model RecipesMVC_MIST450.Models.RecommendationViewModel
+
+@{
+    ViewData["Title"] = "Your ForecastFeast";
+}
+
+<!-- Hero: colors change with the weather (see WeatherIcons.Theme and site.css) -->
+<div class="hero @WeatherIcons.Theme(Model.Weather.WeatherCondition) mb-4 shadow">
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <p class="text-uppercase fw-bold mb-1 opacity-75">NOAA forecast · @Model.Weather.PeriodName</p>
+            <h1 class="mb-2">@Model.SelectedCity</h1>
+            <p class="fs-5 mb-3">@Model.Weather.DetailedForecast</p>
+            <div class="d-flex flex-wrap gap-3">
+                <span>💧 @(Model.Weather.PrecipitationProbability.HasValue ? $"{Model.Weather.PrecipitationProbability}%" : "n/a") precip</span>
+                <span>💨 @Model.Weather.WindSpeed @Model.Weather.WindSpeedUnit wind</span>
+            </div>
+        </div>
+        <div class="col-md-5 text-md-end text-center mt-3 mt-md-0">
+            <div class="weather-icon">@WeatherIcons.ForCondition(Model.Weather.WeatherCondition)</div>
+            <div class="big-temp">@Model.Weather.Temperature°@Model.Weather.TemperatureUnit</div>
+            <div class="fs-5">@Model.Weather.WeatherCondition</div>
+        </div>
+    </div>
+</div>
+
+<!-- Active NOAA Alerts -->
+@foreach (var alert in Model.Alerts)
+{
+    <div class="alert @(alert.Severity == "Severe" || alert.Severity == "Extreme" ? "alert-danger" : "alert-warning") shadow-sm">
+        <strong>⚠️ NOAA Alert: @alert.Event</strong><br />
+        @alert.Headline
+    </div>
+}
+
+<!-- Weather Concerns -->
+@if (Model.CurrentConcerns.Any())
+{
+    <div class="card shadow-sm p-3 mb-4">
+        <h4 class="mb-2">Heads up</h4>
+        <ul class="mb-0">
+            @foreach (var concern in Model.CurrentConcerns)
+            {
+                <li>@concern</li>
+            }
+        </ul>
+    </div>
+}
+
+<!-- Recommended Recipes for right now -->
+<div class="mb-4">
+    <h2>Cook This Now</h2>
+    <p>
+        Today's weather calls for:
+        @foreach (var category in Model.RecommendedCategories)
+        {
+            <span class="badge bg-primary me-1">@WeatherIcons.ForCategory(category) @category</span>
+        }
+    </p>
+
+    @if (Model.RecommendedRecipes.Any())
+    {
+        <div class="row">
+            @foreach (var recipe in Model.RecommendedRecipes)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card recipe-card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="food-icon mb-2">@WeatherIcons.ForCategory(recipe.Category)</div>
+                            <h5 class="card-title">
+                                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.RecipeId">@recipe.RecipeName</a>
+                            </h5>
+                            <p class="text-muted small mb-2">@recipe.Category · @recipe.CookingMethod · @recipe.PrepTime min</p>
+                            <p class="mb-0">@recipe.RecipeDescription</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No recipes were found for the recommended categories.</p>
+    }
+</div>
+
+<!-- 7-Day Weather Meal Plan -->
+<div class="mb-4">
+    <h2>7-Day Weather Meal Plan</h2>
+    <p class="text-muted">One recipe per day, picked from NOAA's forecast. The ring shows the outdoor cooking score: how good the weather is for grilling or eating outside.</p>
+
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-7 g-3">
+        @foreach (var plan in Model.WeeklyPlan)
+        {
+            string scoreColor = plan.OutdoorCookingScore >= 60 ? "#3a7d44" : plan.OutdoorCookingScore >= 30 ? "#f3a712" : "#e4572e";
+
+            <div class="col">
+                <div class="day-card @(plan.IsBestOutdoorDay ? "best-day" : "")">
+                    <div class="fw-bold">@plan.Day.PeriodName</div>
+                    <div class="small text-muted">@plan.Day.ForecastDate.ToString("ddd, MMM d")</div>
+
+                    <div class="day-icon my-1">@WeatherIcons.ForCondition(plan.Day.WeatherCondition)</div>
+                    <div class="fs-5 fw-bold">@plan.Day.Temperature°</div>
+                    <div class="small mb-2">@plan.Day.WeatherCondition</div>
+
+                    <div class="score-ring mb-1" style="--score: @plan.OutdoorCookingScore; --score-color: @scoreColor;" title="Outdoor cooking score">
+                        <span>@plan.OutdoorCookingScore</span>
+                    </div>
+
+                    @if (plan.IsBestOutdoorDay)
+                    {
+                        <div><span class="badge bg-success">🔥 Best day to grill</span></div>
+                    }
+
+                    <hr class="my-2" />
+
+                    @if (plan.SuggestedRecipe != null)
+                    {
+                        <div>@WeatherIcons.ForCategory(plan.SuggestedRecipe.Category)</div>
+                        <a asp-controller="Recipe" asp-action="Details" asp-route-id="@plan.SuggestedRecipe.RecipeId" class="small fw-bold">@plan.SuggestedRecipe.RecipeName</a>
+                    }
+                    else
+                    {
+                        <span class="small text-muted">Add a @plan.Categories.FirstOrDefault() recipe!</span>
+                    }
+
+                    @foreach (var concern in plan.Concerns)
+                    {
+                        <div class="concern mt-1">⚠️ @concern</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Shop the Forecast (entrepreneurial opportunity) -->
+<div class="mb-4">
+    <h2>🛒 Shop the Forecast</h2>
+    <p class="text-muted">Products and services matched to today's weather.</p>
+
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shop-card shadow-sm h-100">
+                    <div class="card-body">
+                        <span class="badge @(product.Type == "Service" ? "bg-info text-dark" : "bg-success")">@product.Type</span>
+                        <h5 class="card-title mt-2">@product.Name</h5>
+                        <p class="mb-2">@product.Reason</p>
+                        <p class="small text-muted mb-0">💼 Business model: @product.RevenueModel</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="text-center mb-4">
+    <a asp-controller="Recommendation" asp-action="Index" class="btn btn-primary btn-lg">Search Another City</a>
+</div>

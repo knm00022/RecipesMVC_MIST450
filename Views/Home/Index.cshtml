@@ -1,8 +1,41 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero hero-home text-center shadow mb-5">
+    <div class="weather-icon mb-2">☀️🍔 🌧️🍲 ❄️🥘</div>
+    <h1 class="display-4">Meal Forecast</h1>
+    <p class="fs-4">Let the weather decide what's for dinner.</p>
+    <p class="col-md-8 mx-auto">
+        Enter any U.S. city and Meal Forecast reads the National Weather Service (NOAA) forecast to suggest recipes,
+        build a 7-day meal plan, find the best day to grill, and warn you about storms, heat and ice.
+    </p>
+    <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+        <a asp-controller="Recommendation" asp-action="Index" class="btn btn-light btn-lg fw-bold">Get My Weather Meal Plan</a>
+        <a asp-controller="Recipe" asp-action="Index" class="btn btn-outline-light btn-lg">Browse Recipes</a>
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-4">
+            <div class="food-icon mb-2">📖</div>
+            <h4>Manage Recipes</h4>
+            <p class="mb-0">Add, search, edit and delete recipes by category, cooking method, prep time and date added.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-4">
+            <div class="food-icon mb-2">🌦️</div>
+            <h4>Weather Meal Plan</h4>
+            <p class="mb-0">A recipe for every day of the NOAA 7-day forecast, an outdoor cooking score and live weather alerts.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-4">
+            <div class="food-icon mb-2">🛒</div>
+            <h4>Shop the Forecast</h4>
+            <p class="mb-0">Weather-matched products and services, like grocery delivery before a storm or grill gear on sunny days.</p>
+        </div>
+    </div>
 </div>

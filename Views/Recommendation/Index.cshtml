@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Your Weather Meal Plan";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1>Your Weather Meal Plan</h1>
+
+        <p class="lead">
+            Enter a U.S. city to get recipes for today's NOAA forecast, a 7-day meal plan, weather alerts and the best day to grill.
+        </p>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+
+            <div class="card shadow p-4">
+                <form asp-controller="Recommendation"
+                      asp-action="Results"
+                      method="post">
+
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Enter a U.S. City</label>
+
+                        <input type="text"
+                               id="city"
+                               name="city"
+                               class="form-control"
+                               placeholder="Example: Morgantown"
+                               required />
+
+                        @Html.ValidationMessage("city", null, new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Build My Meal Plan
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

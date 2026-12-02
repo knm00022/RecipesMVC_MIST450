@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using RecipesMVC_MIST450.Data;
-//using RecipesMVC_MIST450.Services;
+using RecipesMVC_MIST450.Services;
 
 namespace RecipesMVC_MIST450;
 
@@ -18,10 +18,10 @@ public class Program
         builder.Services.AddDbContext<RecipeDbContext>(options => options.UseSqlServer(connectionString)); 
 
         //weather service registration
-        //builder.Services.AddHttpClient<INOAAWeatherService, NOAAWeatherService>();
+        builder.Services.AddHttpClient<INOAAWeatherService, NOAAWeatherService>();
 
         //register the recipe recommendation service
-        //builder.Services.AddScoped<IRecipeRecommendationService, RecipeRecommendationService>();
+        builder.Services.AddScoped<IRecipeRecommendationService, RecipeRecommendationService>();
 
         var app = builder.Build();
 
