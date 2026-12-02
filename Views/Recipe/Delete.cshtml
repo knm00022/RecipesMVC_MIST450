@@ -1,0 +1,65 @@
+@model Recipe
+
+@{
+    ViewData["Title"] = "Delete Recipe";
+}
+
+<div class="container card p-5 shadow-lg col-md-8">
+
+    <h1>Delete Recipe</h1>
+    <p class="text-danger">Are you sure you want to delete this recipe?</p>
+
+    <form asp-action="Delete">
+
+        <input type="hidden" asp-for="RecipeId" />
+
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label">Recipe Name</label>
+            <div class="col-md-10">
+                <input asp-for="RecipeName" readonly class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label">Description</label>
+            <div class="col-md-10">
+                <textarea asp-for="RecipeDescription" readonly class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Category" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Category" readonly class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="CookingMethod" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="CookingMethod" readonly class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="PrepTime" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="PrepTime" readonly class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="DateAdded" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="DateAdded" readonly class="form-control" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-outline-danger flex-fill">Delete Recipe</button>
+            <a asp-controller="Recipe" asp-action="Index" class="btn btn-secondary flex-fill">Cancel</a>
+        </div>
+
+    </form>
+
+</div>

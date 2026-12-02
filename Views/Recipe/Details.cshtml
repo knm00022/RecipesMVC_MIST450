@@ -1,0 +1,34 @@
+@model Recipe
+
+@{
+    ViewData["Title"] = "Recipe Details";
+}
+
+<h3>Recipe Details</h3>
+
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-md-4">Recipe Name</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.RecipeName)</dd>
+
+        <dt class="col-md-4">Description</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.RecipeDescription)</dd>
+
+        <dt class="col-md-4">@Html.DisplayNameFor(m => m.Category)</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.Category)</dd>
+
+        <dt class="col-md-4">@Html.DisplayNameFor(m => m.CookingMethod)</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.CookingMethod)</dd>
+
+        <dt class="col-md-4">@Html.DisplayNameFor(m => m.PrepTime)</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.PrepTime)</dd>
+
+        <dt class="col-md-4">@Html.DisplayNameFor(m => m.DateAdded)</dt>
+        <dd class="col-md-8">@Html.DisplayFor(m => m.DateAdded)</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.RecipeId">Edit</a> |
+<a asp-action="Index">Back to List of Recipes</a>
