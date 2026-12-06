@@ -1,0 +1,625 @@
+/* =====================================================================
+   Meal Forecast - polish.css
+   Extra styling layered on top of Bootstrap and site.css.
+   Loaded LAST in _Layout.cshtml so these rules win.
+   Sections:
+     1. Base + colors
+     2. Navbar
+     3. Sticky footer
+     4. Buttons, inputs, focus rings
+     5. Page headers
+     6. Recipes list (filters, table, badges, action buttons)
+     7. Form cards (Create / Edit / Delete)
+     8. Recipe details card
+     9. Weather search page
+    10. Small touches (alerts, animations, mobile)
+   ===================================================================== */
+
+/* ---------- 1. Base + colors ---------- */
+:root {
+  --mf-tomato: #ff6b4a;
+  --mf-tomato-dark: #e14d2e;
+  --mf-tomato-soft: #ffe8e1;
+  --mf-herb: #2a9d8f;
+  --mf-herb-soft: #dcf2ef;
+  --mf-gold: #f4a261;
+  --mf-cream: #fff8f1;
+  --mf-sand: #f6ebe0;
+  --mf-ink: #2b2118;
+  --mf-muted: #7a6a5c;
+  --mf-line: #eadfd3;
+  --mf-radius: 1rem;
+  --mf-shadow: 0 .5rem 1.5rem rgba(43, 33, 24, .08);
+  --mf-shadow-lg: 0 1rem 2.5rem rgba(43, 33, 24, .14);
+
+  /* Bootstrap variables so built-in components pick up the theme */
+  --bs-body-color: var(--mf-ink);
+  --bs-link-color-rgb: 225, 77, 46;
+  --bs-link-hover-color-rgb: 180, 55, 30;
+  --bs-border-color: var(--mf-line);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 107, 74, .06), transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(42, 157, 143, .06), transparent 40%),
+    var(--mf-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--mf-tomato);
+  color: #fff;
+}
+
+/* ---------- 2. Navbar ---------- */
+header .navbar {
+  margin-bottom: 0 !important;
+  background: rgba(255, 255, 255, .88) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--mf-line) !important;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  letter-spacing: -.01em;
+}
+
+.navbar .nav-link {
+  position: relative;
+  font-weight: 600;
+  color: var(--mf-ink) !important;
+  padding: .5rem 1rem !important;
+  border-radius: 50rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.navbar .nav-link:hover {
+  background: var(--mf-tomato-soft);
+  color: var(--mf-tomato-dark) !important;
+}
+
+.navbar .nav-link.active {
+  background: var(--mf-tomato);
+  color: #fff !important;
+}
+
+/* ---------- 3. Sticky footer ----------
+   The template footer is absolutely positioned and can cover content on
+   long pages. This pins it to the bottom without overlapping anything. */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0 !important;
+}
+
+body > .container {
+  flex: 1 0 auto;
+  padding-top: 1rem;
+}
+
+body > footer.footer {
+  position: static !important;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+  padding: 1.25rem 0;
+  margin-top: 3rem;
+  background: #fff;
+  border-top: 1px solid var(--mf-line) !important;
+  font-size: .9rem;
+  color: var(--mf-muted) !important;
+}
+
+/* ---------- 4. Buttons, inputs, focus rings ---------- */
+.btn {
+  border-radius: 50rem;
+  font-weight: 700;
+  padding: .55rem 1.25rem;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mf-tomato);
+  --bs-btn-border-color: var(--mf-tomato);
+  --bs-btn-hover-bg: var(--mf-tomato-dark);
+  --bs-btn-hover-border-color: var(--mf-tomato-dark);
+  --bs-btn-active-bg: var(--mf-tomato-dark);
+  --bs-btn-active-border-color: var(--mf-tomato-dark);
+  box-shadow: 0 .35rem .9rem rgba(255, 107, 74, .3);
+}
+
+/* site.css colors every link inside a .card; keep buttons their own color */
+.card a.btn,
+.card a.btn:hover,
+.card a.btn-icon,
+td a.btn-icon {
+  text-decoration: none;
+}
+
+.card a.btn-secondary,
+.card a.btn-secondary:hover,
+td a.btn-icon {
+  color: var(--mf-ink);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--mf-ink);
+  border: 1px solid var(--mf-line);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: var(--mf-sand);
+  color: var(--mf-ink);
+  border-color: var(--mf-line);
+}
+
+.btn-success {
+  background: var(--mf-herb);
+  border-color: var(--mf-herb);
+  box-shadow: 0 .35rem .9rem rgba(42, 157, 143, .3);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background: #23867a;
+  border-color: #23867a;
+}
+
+.btn-danger {
+  box-shadow: 0 .35rem .9rem rgba(220, 53, 69, .25);
+}
+
+.form-control,
+.form-select {
+  border-radius: .75rem;
+  border: 1px solid var(--mf-line);
+  padding: .6rem .9rem;
+  background-color: #fff;
+}
+
+.form-control[readonly] {
+  background-color: var(--mf-cream);
+  color: var(--mf-muted);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--mf-tomato) !important;
+  box-shadow: 0 0 0 .25rem rgba(255, 107, 74, .2) !important;
+  outline: none;
+}
+
+/* ---------- 5. Page headers ---------- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 1.75rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2.25rem;
+}
+
+.page-header .subtitle {
+  margin: .25rem 0 0;
+  color: var(--mf-muted);
+}
+
+.count-pill {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .5rem;
+  padding: .2rem .7rem;
+  border-radius: 50rem;
+  background: var(--mf-tomato-soft);
+  color: var(--mf-tomato-dark);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* ---------- 6. Recipes list ---------- */
+.filter-card {
+  background: #fff;
+  border: none;
+  border-radius: var(--mf-radius);
+  box-shadow: var(--mf-shadow) !important;
+  padding: 1.25rem !important;
+}
+
+.filter-card label {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mf-muted);
+}
+
+.table-card {
+  background: #fff;
+  border-radius: var(--mf-radius);
+  box-shadow: var(--mf-shadow);
+  overflow: hidden;
+}
+
+.recipe-table {
+  margin: 0;
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--mf-cream);
+  border: none;
+}
+
+.recipe-table > :not(caption) > * > * {
+  border: none;
+  border-bottom: 1px solid var(--mf-line);
+  padding: .9rem 1rem;
+  vertical-align: middle;
+}
+
+.recipe-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.recipe-table thead th {
+  background: var(--mf-sand);
+  color: var(--mf-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.recipe-table .recipe-name {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 700;
+}
+
+.recipe-table .recipe-name .icon {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: var(--mf-tomato-soft);
+}
+
+.recipe-table .desc {
+  color: var(--mf-muted);
+  font-size: .925rem;
+  max-width: 22rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .7rem;
+  border-radius: 50rem;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--mf-sand);
+  color: var(--mf-ink);
+}
+
+.chip-category { background: var(--mf-tomato-soft); color: var(--mf-tomato-dark); }
+.chip-method   { background: var(--mf-herb-soft);   color: #1f7268; }
+.chip-time     { background: #fdeedd;               color: #9a5a1c; }
+
+.action-btns {
+  display: flex;
+  gap: .4rem;
+  justify-content: flex-end;
+}
+
+.btn-icon {
+  padding: .35rem .8rem;
+  font-size: .8rem;
+  font-weight: 700;
+  border-radius: 50rem;
+  border: 1px solid var(--mf-line);
+  background: #fff;
+  color: var(--mf-ink) !important;
+  text-decoration: none !important;
+}
+
+.btn-icon:hover            { background: var(--mf-sand); }
+.btn-icon.edit:hover       { background: var(--mf-herb-soft); border-color: var(--mf-herb); }
+.btn-icon.delete:hover     { background: #fde2e1; border-color: #dc3545; color: #b02a37 !important; }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--mf-muted);
+}
+
+.empty-state .big {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: .75rem;
+}
+
+/* ---------- 7. Form cards (Create / Edit / Delete) ---------- */
+.form-card {
+  background: #fff;
+  border: none !important;
+  border-radius: 1.5rem !important;
+  box-shadow: var(--mf-shadow-lg) !important;
+  overflow: hidden;
+  padding: 0 !important;
+  margin: 1rem auto 0;
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.75rem 2.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b4a 0%, #ff9a5c 60%, #ffc46b 100%);
+}
+
+.form-card-header.header-edit   { background: linear-gradient(135deg, #2a9d8f 0%, #52b69a 100%); }
+.form-card-header.header-delete { background: linear-gradient(135deg, #c0392b 0%, #e4572e 100%); }
+
+.form-card-header .header-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  background: rgba(255, 255, 255, .22);
+}
+
+.form-card-header h1 {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.form-card-header p {
+  margin: 0;
+  opacity: .9;
+}
+
+.form-card-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.form-card .col-form-label {
+  font-weight: 700;
+  color: var(--mf-ink);
+}
+
+.delete-warning {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: .75rem;
+  background: #fdecea;
+  color: #8a1c13;
+  font-weight: 600;
+}
+
+/* ---------- 8. Recipe details card ---------- */
+.details-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: var(--mf-shadow-lg);
+  overflow: hidden;
+  max-width: 820px;
+  margin: 1rem auto 0;
+}
+
+.details-hero {
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #ff6b4a 0%, #ff9a5c 55%, #ffc46b 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.details-hero .big-icon {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: 0 0 auto;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: rgba(255, 255, 255, .25);
+}
+
+.details-hero h1 {
+  margin: 0 0 .35rem;
+}
+
+.details-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .8rem;
+  font-weight: 700;
+  opacity: .85;
+}
+
+.details-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.details-body .lead {
+  color: var(--mf-ink);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.stat {
+  background: var(--mf-cream);
+  border: 1px solid var(--mf-line);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.stat .label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mf-muted);
+}
+
+.stat .value {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: .15rem;
+}
+
+/* ---------- 9. Weather search page ---------- */
+.search-card {
+  border: none !important;
+  border-radius: 1.5rem !important;
+  box-shadow: var(--mf-shadow-lg) !important;
+  padding: 2rem !important;
+}
+
+.search-card .form-control {
+  font-size: 1.15rem;
+  padding: .85rem 1.1rem;
+}
+
+.search-card .search-icon {
+  font-size: 3rem;
+  line-height: 1;
+  text-align: center;
+  margin-bottom: .75rem;
+}
+
+.noaa-note {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--mf-muted);
+}
+
+/* Results page: section headings + cards */
+main h2 {
+  margin-top: 2.5rem;
+  margin-bottom: .75rem;
+}
+
+.recipe-card,
+.shop-card,
+.day-card {
+  border-radius: var(--mf-radius) !important;
+}
+
+.day-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mf-shadow-lg);
+}
+
+/* ---------- 10. Small touches ---------- */
+.alert {
+  border: none;
+  border-radius: var(--mf-radius);
+}
+
+.badge {
+  border-radius: 50rem;
+  padding: .4em .8em;
+  font-weight: 700;
+}
+
+hr {
+  border-color: var(--mf-line);
+  opacity: 1;
+}
+
+/* Gentle fade-in on every page load */
+main {
+  animation: mf-fade-up .35s ease both;
+}
+
+@keyframes mf-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones */
+@media (max-width: 767.98px) {
+  .form-card-header,
+  .form-card-body,
+  .details-hero,
+  .details-body {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .details-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .recipe-table .desc {
+    display: none;
+  }
+}

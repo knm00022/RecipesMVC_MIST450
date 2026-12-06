@@ -22,7 +22,6 @@
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/scopedcss/bundle/RecipesMVC_MIST450.styles.css
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/scopedcss/projectbundle/RecipesMVC_MIST450.bundle.scp.css
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/ojipr5jzcf-{0}-61n19gt1b8-61n19gt1b8.gz
-/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/l5g3zcfort-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/e1bp6351gg-{0}-bqjiyaj88i-bqjiyaj88i.gz
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/f1ta37lh1r-{0}-c2jlpeoesf-c2jlpeoesf.gz
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/0m0lfpknkn-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -229,4 +228,8 @@
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/RecipesMVC_MIST450.csproj.AssemblyReference.cache
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/RecipesMVC_MIST450.sourcelink.json
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/RecipesM.0C557E0C.Up2Date
-/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/2m6hp0fpy0-{0}-wq2x9ufah7-wq2x9ufah7.gz
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/bin/Debug/net10.0/System.Formats.Asn1.dll
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/bin/Debug/net10.0/System.Security.Cryptography.Pkcs.dll
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/bin/Debug/net10.0/runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/tod6adyhll-{0}-ytb84roi4k-ytb84roi4k.gz
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/l5g3zcfort-{0}-zktq2oc54q-zktq2oc54q.gz

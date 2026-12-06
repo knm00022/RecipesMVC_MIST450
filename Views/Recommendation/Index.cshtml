@@ -14,7 +14,8 @@
     <div class="row justify-content-center mt-4">
         <div class="col-md-6">
 
-            <div class="card shadow p-4">
+            <div class="card search-card shadow p-4">
+                <div class="search-icon">🌦️</div>
                 <form asp-controller="Recommendation"
                       asp-action="Results"
                       method="post">
@@ -32,11 +33,12 @@
                         @Html.ValidationMessage("city", null, new { @class = "text-danger" })
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Build My Meal Plan
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Build My Meal Plan →
                     </button>
 
                 </form>
+                <p class="noaa-note">Forecasts and alerts from the National Weather Service (api.weather.gov)</p>
             </div>
 
         </div>

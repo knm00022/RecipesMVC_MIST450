@@ -4,31 +4,45 @@
     ViewData["Title"] = "Recipe Details";
 }
 
-<h3>Recipe Details</h3>
+<div class="details-card">
 
-<hr />
+    <div class="details-hero">
+        <div class="big-icon">@WeatherIcons.ForCategory(Model.Category)</div>
+        <div>
+            <div class="eyebrow">Recipe Details</div>
+            <h1>@Model.RecipeName</h1>
+            <span class="chip">@Model.Category</span>
+            <span class="chip">@Model.CookingMethod</span>
+        </div>
+    </div>
 
-<div>
-    <dl class="row">
-        <dt class="col-md-4">Recipe Name</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.RecipeName)</dd>
+    <div class="details-body">
+        <p class="lead">@Html.DisplayFor(m => m.RecipeDescription)</p>
 
-        <dt class="col-md-4">Description</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.RecipeDescription)</dd>
+        <div class="stat-grid">
+            <div class="stat">
+                <div class="label">@Html.DisplayNameFor(m => m.Category)</div>
+                <div class="value">@Html.DisplayFor(m => m.Category)</div>
+            </div>
+            <div class="stat">
+                <div class="label">@Html.DisplayNameFor(m => m.CookingMethod)</div>
+                <div class="value">@Html.DisplayFor(m => m.CookingMethod)</div>
+            </div>
+            <div class="stat">
+                <div class="label">@Html.DisplayNameFor(m => m.PrepTime)</div>
+                <div class="value">⏱ @Html.DisplayFor(m => m.PrepTime)</div>
+            </div>
+            <div class="stat">
+                <div class="label">@Html.DisplayNameFor(m => m.DateAdded)</div>
+                <div class="value">@Html.DisplayFor(m => m.DateAdded)</div>
+            </div>
+        </div>
 
-        <dt class="col-md-4">@Html.DisplayNameFor(m => m.Category)</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.Category)</dd>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.RecipeId" class="btn btn-success">✏️ Edit Recipe</a>
+            <a asp-action="Delete" asp-route-id="@Model.RecipeId" class="btn btn-secondary">🗑 Delete</a>
+            <a asp-action="Index" class="btn btn-secondary ms-sm-auto">← Back to List of Recipes</a>
+        </div>
+    </div>
 
-        <dt class="col-md-4">@Html.DisplayNameFor(m => m.CookingMethod)</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.CookingMethod)</dd>
-
-        <dt class="col-md-4">@Html.DisplayNameFor(m => m.PrepTime)</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.PrepTime)</dd>
-
-        <dt class="col-md-4">@Html.DisplayNameFor(m => m.DateAdded)</dt>
-        <dd class="col-md-8">@Html.DisplayFor(m => m.DateAdded)</dd>
-    </dl>
 </div>
-
-<a asp-action="Edit" asp-route-id="@Model.RecipeId">Edit</a> |
-<a asp-action="Index">Back to List of Recipes</a>

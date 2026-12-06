@@ -4,12 +4,15 @@
     ViewData["Title"] = "Recipes";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1>Recipes</h1>
-    <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary">Create New Recipe</a>
+<div class="page-header">
+    <div>
+        <h1>Recipes <span class="count-pill">@Model.Count</span></h1>
+        <p class="subtitle">Search, add, edit and delete the recipes the weather planner picks from.</p>
+    </div>
+    <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary">＋ Create New Recipe</a>
 </div>
 
-<form asp-action="Index" method="get" class="card p-3 mb-4 shadow-sm">
+<form asp-action="Index" method="get" class="card filter-card p-3 mb-4 shadow-sm">
 
     <div class="row g-2 align-items-end">
 
@@ -50,7 +53,7 @@
         </div>
 
         <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">Search</button>
+            <button type="submit" class="btn btn-primary w-100">🔍 Search</button>
         </div>
 
         <div class="col-md-2">
@@ -61,42 +64,58 @@
 
 </form>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Recipe Name</th>
-            <th>Description</th>
-            <th>Category</th>
-            <th>Cooking Method</th>
-            <th>Prep Time</th>
-            <th>Date Added</th>
-            <th></th>
-        </tr>
-    </thead>
+<div class="table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover recipe-table">
+                <thead>
+                    <tr>
+                        <th>Recipe Name</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Cooking Method</th>
+                        <th>Prep Time</th>
+                        <th>Date Added</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
 
-    <tbody>
-        @foreach (Recipe r in Model) //loop through each recipe in the model. @ means C# code within the HTML
-        {
-            <tr>
-                <td>
-                    <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId">@r.RecipeName</a>
-                </td>
-                <td>@r.RecipeDescription</td>
-                <td>@r.Category</td>
-                <td>@r.CookingMethod</td>
-                <td>@r.PrepTime min</td>
-                <td>@r.DateAdded.ToShortDateString()</td>
-                <td class="text-nowrap">
-                    <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId">Details</a> |
-                    <a asp-controller="Recipe" asp-action="Edit" asp-route-id="@r.RecipeId">Edit</a> |
-                    <a asp-controller="Recipe" asp-action="Delete" asp-route-id="@r.RecipeId">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-@if (!Model.Any())
-{
-    <p class="text-muted">No recipes match your search.</p>
-}
+                <tbody>
+                    @foreach (Recipe r in Model) //loop through each recipe in the model. @ means C# code within the HTML
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId" class="recipe-name">
+                                    <span class="icon">@WeatherIcons.ForCategory(r.Category)</span>
+                                    @r.RecipeName
+                                </a>
+                            </td>
+                            <td class="desc">@r.RecipeDescription</td>
+                            <td><span class="chip chip-category">@r.Category</span></td>
+                            <td><span class="chip chip-method">@r.CookingMethod</span></td>
+                            <td><span class="chip chip-time">⏱ @r.PrepTime min</span></td>
+                            <td class="text-nowrap">@r.DateAdded.ToShortDateString()</td>
+                            <td>
+                                <div class="action-btns">
+                                    <a asp-controller="Recipe" asp-action="Details" asp-route-id="@r.RecipeId" class="btn-icon">View</a>
+                                    <a asp-controller="Recipe" asp-action="Edit" asp-route-id="@r.RecipeId" class="btn-icon edit">Edit</a>
+                                    <a asp-controller="Recipe" asp-action="Delete" asp-route-id="@r.RecipeId" class="btn-icon delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="big">🍽️</div>
+            <h4>No recipes match your search</h4>
+            <p class="mb-3">Try a different keyword or clear the filters.</p>
+            <a asp-controller="Recipe" asp-action="Index" class="btn btn-secondary">Clear filters</a>
+        </div>
+    }
+</div>

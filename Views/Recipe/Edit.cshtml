@@ -4,68 +4,76 @@
     ViewData["Title"] = "Edit Recipe";
 }
 
-<div class="container card p-5 shadow-lg col-md-8">
+<div class="container card form-card col-md-8">
 
-    <h1>Edit Recipe</h1>
+    <div class="form-card-header header-edit">
+        <div class="header-icon">✏️</div>
+        <div>
+            <h1>Edit Recipe</h1>
+            <p>Update any field and save your changes.</p>
+        </div>
+    </div>
 
-    <form asp-action="Edit">
+    <div class="form-card-body">
+        <form asp-action="Edit">
 
-        <input type="hidden" asp-for="RecipeId" />
+            <input type="hidden" asp-for="RecipeId" />
 
-        <div class="row mb-3">
-            <label asp-for="RecipeName" class="col-md-2 col-form-label">Recipe Name</label>
-            <div class="col-md-10">
-                <input asp-for="RecipeName" class="form-control" />
+            <div class="row mb-3">
+                <label asp-for="RecipeName" class="col-md-3 col-form-label">Recipe Name</label>
+                <div class="col-md-9">
+                    <input asp-for="RecipeName" class="form-control" />
+                </div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <label asp-for="RecipeDescription" class="col-md-2 col-form-label">Description</label>
-            <div class="col-md-10">
-                <textarea asp-for="RecipeDescription" class="form-control" rows="3"></textarea>
+            <div class="row mb-3">
+                <label asp-for="RecipeDescription" class="col-md-3 col-form-label">Description</label>
+                <div class="col-md-9">
+                    <textarea asp-for="RecipeDescription" class="form-control" rows="3"></textarea>
+                </div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <label asp-for="Category" class="col-md-2 col-form-label"></label>
-            <div class="col-md-10">
-                <input asp-for="Category" class="form-control" />
+            <div class="row mb-3">
+                <label asp-for="Category" class="col-md-3 col-form-label"></label>
+                <div class="col-md-9">
+                    <input asp-for="Category" class="form-control" />
+                </div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <label asp-for="CookingMethod" class="col-md-2 col-form-label"></label>
-            <div class="col-md-10">
-                <select asp-for="CookingMethod" class="form-select">
-                    <option value="">-- Select --</option>
-                    <option>Oven</option>
-                    <option>Stovetop</option>
-                    <option>Grill</option>
-                    <option>No-Cook</option>
-                </select>
+            <div class="row mb-3">
+                <label asp-for="CookingMethod" class="col-md-3 col-form-label"></label>
+                <div class="col-md-9">
+                    <select asp-for="CookingMethod" class="form-select">
+                        <option value="">-- Select --</option>
+                        <option>Oven</option>
+                        <option>Stovetop</option>
+                        <option>Grill</option>
+                        <option>No-Cook</option>
+                    </select>
+                </div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <label asp-for="PrepTime" class="col-md-2 col-form-label"></label>
-            <div class="col-md-10">
-                <input asp-for="PrepTime" class="form-control" min="0" />
+            <div class="row mb-3">
+                <label asp-for="PrepTime" class="col-md-3 col-form-label"></label>
+                <div class="col-md-9">
+                    <input asp-for="PrepTime" class="form-control" min="0" />
+                </div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <label asp-for="DateAdded" class="col-md-2 col-form-label"></label>
-            <div class="col-md-10">
-                <input asp-for="DateAdded" class="form-control" />
+            <div class="row mb-3">
+                <label asp-for="DateAdded" class="col-md-3 col-form-label"></label>
+                <div class="col-md-9">
+                    <input asp-for="DateAdded" class="form-control" />
+                </div>
             </div>
-        </div>
 
-        <div class="d-flex gap-3">
-            <button type="submit" class="btn btn-outline-success flex-fill">Update Recipe</button>
-            <a asp-action="Index" class="btn btn-secondary flex-fill">Cancel</a>
-        </div>
+            <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-success flex-fill">💾 Update Recipe</button>
+                <a asp-action="Index" class="btn btn-secondary flex-fill">Cancel</a>
+            </div>
 
-    </form>
+        </form>
+
+    </div>
 
 </div>
-
