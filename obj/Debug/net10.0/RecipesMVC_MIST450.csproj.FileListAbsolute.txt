@@ -233,3 +233,4 @@
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/bin/Debug/net10.0/runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/tod6adyhll-{0}-ytb84roi4k-ytb84roi4k.gz
 /Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/l5g3zcfort-{0}-zktq2oc54q-zktq2oc54q.gz
+/Users/kaylamatey/MIST_450_A4/RecipesMVC_MIST450/obj/Debug/net10.0/compressed/2m6hp0fpy0-{0}-f9vpdaecnw-f9vpdaecnw.gz

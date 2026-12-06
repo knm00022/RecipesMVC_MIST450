@@ -1,0 +1,281 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* ===================== Meal Forecast theme ===================== */
+
+:root {
+  --ff-tomato: #ff6b4a;
+  --ff-tomato-dark: #e14d2e;
+  --ff-herb: #2a9d8f;
+  --ff-cream: #fff8f1;
+  --ff-ink: #2b2118;
+  --ff-muted: #7a6a5c;
+}
+
+body {
+  background: var(--ff-cream);
+  color: var(--ff-ink);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .navbar-brand, .display-4, .display-6 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+}
+
+.navbar {
+  background: #fff !important;
+}
+
+.navbar-brand {
+  color: var(--ff-tomato) !important;
+  font-size: 1.5rem;
+}
+
+.btn-primary {
+  background-color: var(--ff-tomato);
+  border-color: var(--ff-tomato);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--ff-tomato-dark);
+  border-color: var(--ff-tomato-dark);
+}
+
+.card {
+  border: none;
+  border-radius: 1rem;
+}
+
+.badge.bg-primary {
+  background-color: var(--ff-tomato) !important;
+}
+
+.recipe-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 1.5rem rgba(43, 33, 24, .15) !important;
+}
+
+.food-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- Hero banners ---------- */
+
+.hero {
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .weather-icon {
+  font-size: 5rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .2));
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero .big-temp {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-home   { background: linear-gradient(135deg, #ff6b4a 0%, #ff9a5c 55%, #ffc46b 100%); }
+.theme-sunny { background: linear-gradient(135deg, #f7b733 0%, #fc4a1a 100%); }
+.theme-rainy { background: linear-gradient(135deg, #4b79a1 0%, #283e51 100%); }
+.theme-snowy { background: linear-gradient(135deg, #83a4d4 0%, #b6fbff 100%); color: #1d3557; }
+.theme-stormy { background: linear-gradient(135deg, #373b44 0%, #4286f4 100%); }
+.theme-cloudy { background: linear-gradient(135deg, #757f9a 0%, #d7dde8 100%); }
+
+/* ---------- 7-day forecast strip ---------- */
+
+.day-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1rem;
+  height: 100%;
+  text-align: center;
+  box-shadow: 0 .25rem .75rem rgba(43, 33, 24, .08);
+  border: 2px solid transparent;
+}
+
+.day-card.best-day {
+  border-color: var(--ff-herb);
+  background: #f1f8f2;
+}
+
+.day-card .day-icon {
+  font-size: 2.5rem;
+}
+
+.day-card .concern {
+  font-size: .8rem;
+  color: #a4161a;
+  text-align: left;
+}
+
+.score-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--ff-ink);
+  background: conic-gradient(var(--score-color) calc(var(--score) * 1%), #eee 0);
+  position: relative;
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.score-ring span {
+  position: relative;
+}
+
+.shop-card {
+  background: #fff;
+  border-left: 5px solid var(--ff-herb);
+}
+
+/* Bootstrap stops at row-cols-6, so add a 7-column row for the week */
+@media (min-width: 992px) {
+  .row-cols-lg-7 > * {
+    flex: 0 0 auto;
+    width: 14.2857%;
+  }
+}
+
+.card a, .day-card a, td a {
+  color: var(--ff-tomato-dark);
+  text-decoration: none;
+}
+
+.card a:hover, .day-card a:hover, td a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Big home page buttons ---------- */
+
+.hero-btn {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border-radius: 50rem;
+  min-width: 280px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+}
+
+.hero-btn-main {
+  background: #fff;
+  color: var(--ff-tomato-dark);
+  border: 3px solid #fff;
+  box-shadow: 0 .5rem 1.25rem rgba(120, 40, 10, .25);
+}
+
+.hero-btn-main:hover {
+  background: #fff;
+  color: var(--ff-tomato-dark);
+  box-shadow: 0 .75rem 1.75rem rgba(120, 40, 10, .3);
+}
+
+.hero-btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 3px solid #fff;
+}
+
+.hero-btn-outline:hover {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+
+/* ---------- Home page feature boxes ---------- */
+
+.feature-row {
+  margin-top: 4rem;             /* space between the hero (pill buttons) and the boxes */
+  margin-bottom: 3rem;          /* keeps the boxes clear of the footer */
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem;
+  height: 100%;
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 .5rem 1.5rem rgba(43, 33, 24, .08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 2rem rgba(43, 33, 24, .14);
+}
+
+.feature-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--accent-soft);
+}
+
+.accent-coral { --accent: #ff6b4a; --accent-soft: #ffe5de; }
+.accent-teal  { --accent: #2a9d8f; --accent-soft: #dcf2ef; }
+.accent-gold  { --accent: #f4a261; --accent-soft: #fdeedd; }
